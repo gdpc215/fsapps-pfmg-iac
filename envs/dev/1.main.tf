@@ -8,8 +8,9 @@
 # MODULE CONFIGURATION
 #################################################
 locals {
-  function_prefix = "api-dev"
-  swa_prefix      = "app-dev"
+  api_function_prefix             = "api-dev"
+  gmail_connector_function_prefix = "gmail-connect-dev"
+  swa_prefix                      = "app-dev"
 }
 
 module "azure" {
@@ -51,11 +52,17 @@ module "cf" {
 
   zone_id = local.cloudflare_zone_id
 
-  # Function App
-  function_subdomain      = local.function_prefix
-  function_target         = module.azure.function_app_default_hostname # container_app_base_fqdn
-  function_txt_value      = module.azure.function_app_custom_domain_verification_id
-  function_component_name = module.azure.function_app_name
+  # API Function App
+  api_function_subdomain      = local.api_function_prefix
+  api_function_target         = module.azure.function_app_default_hostname # container_app_base_fqdn
+  api_function_txt_value      = module.azure.function_app_custom_domain_verification_id
+  api_function_component_name = module.azure.function_app_name
+
+  # Gmail Connector Function App
+  gmail_connector_function_subdomain      = local.gmail_connector_function_prefix
+  gmail_connector_function_target         = module.azure.function_app_default_hostname # container_app_base_fqdn
+  gmail_connector_function_txt_value      = module.azure.function_app_custom_domain_verification_id
+  gmail_connector_function_component_name = module.azure.function_app_name
 
   # Static Web App (General Site)
   swa_app_subdomain      = local.swa_prefix
@@ -85,5 +92,5 @@ module "gh" {
 
   swa_deploy_business_general = module.azure.general_site_deploy_token
 
-  api_url = "${local.function_prefix}.${var.app_code}.${local.domain_name}"
+  api_url = "${local.api_function_prefix}.${var.app_code}.${local.domain_name}"
 }

@@ -1,23 +1,44 @@
 
-# TXT for Function App domain verification (if provided)
+# TXT for API Function App domain verification (if provided)
 resource "cloudflare_dns_record" "function_asuid" {
-  count   = var.function_txt_value != null ? 1 : 0
+  count   = var.api_function_txt_value != null ? 1 : 0
   zone_id = var.zone_id
-  name    = "asuid.${var.function_subdomain}.${var.app_code}"
+  name    = "asuid.${var.api_function_subdomain}.${var.app_code}"
   type    = "TXT"
   ttl     = 1
-  content = var.function_txt_value
+  content = var.api_function_txt_value
 }
 
-# Function App CNAME
+# API Function App CNAME
 resource "cloudflare_dns_record" "function_cname" {
   zone_id = var.zone_id
-  name    = "${var.function_subdomain}.${var.app_code}"
+  name    = "${var.api_function_subdomain}.${var.app_code}"
   type    = "CNAME"
   ttl     = 1
   proxied = var.proxy_enabled
-  comment = var.function_component_name
-  content = var.function_target
+  comment = var.api_function_component_name
+  content = var.api_function_target
+}
+
+# TXT for Gmail Connector Function App domain verification (if provided)
+resource "cloudflare_dns_record" "gmail_function_asuid" {
+  count   = var.gmail_connector_function_txt_value != null ? 1 : 0
+  zone_id = var.zone_id
+  name    = "asuid.${var.gmail_connector_function_subdomain}.${var.app_code}"
+  type    = "TXT"
+  ttl     = 1
+  content = var.gmail_connector_function_txt_value
+}
+
+# Gmail Connector Function App CNAME
+resource "cloudflare_dns_record" "gmail_function_cname" {
+  zone_id = var.zone_id
+  name    = "${var.gmail_connector_function_subdomain}.${var.app_code}"
+  type    = "CNAME"
+  ttl     = 1
+  proxied = var.proxy_enabled
+  comment = var.gmail_connector_function_component_name
+  content = var.gmail_connector_function_target
 }
 
 # Static Web App (General Site) - App subdomain

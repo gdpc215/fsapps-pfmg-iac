@@ -63,13 +63,6 @@ provider "azurerm" {
   subscription_id = var.deployment_subscription_id
 }
 
-# Alias provider -> Subscription IAAC (Key Vault + tfstate)
-provider "azurerm" {
-  features {}
-  alias           = "iaac"
-  subscription_id = var.iasp_subscription_id
-}
-
 # Azure Active Directory provider configuration
 provider "azuread" {
   # NOTE: Environment Variables can also be used for Service Principal authentication

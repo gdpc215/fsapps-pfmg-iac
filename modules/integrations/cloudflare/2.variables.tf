@@ -17,25 +17,45 @@ variable "app_code" {
 }
 
 # Function App record
-variable "function_subdomain" {
+variable "api_function_subdomain" {
   description = "Subdomain for the Function App, e.g., 'func' for func.yourdomain.com"
   type        = string
 }
-variable "function_target" {
+variable "api_function_target" {
   description = "Target hostname for the Function App, e.g., module.azure.function_app_default_hostname"
   type        = string
 }
-variable "function_component_name" {
+variable "api_function_component_name" {
   description = "Component name for the Function App, e.g., module.azure.function_app_name"
   type        = string
 }
-
 # TXT validation for Function Apps (optional but recommended)
-variable "function_txt_value" {
+variable "api_function_txt_value" {
   description = "TXT record value for Function App domain verification"
   type        = string
   default     = null
 }
+
+# Gmail Connector Function App record
+variable "gmail_connector_function_subdomain" {
+  description = "Subdomain for the Gmail Connector Function App, e.g., 'gmail' for gmail.yourdomain.com"
+  type        = string
+}
+variable "gmail_connector_function_target" {
+  description = "Target hostname for the Gmail Connector Function App, e.g., module.azure.function_app_default_hostname"
+  type        = string
+}
+variable "gmail_connector_function_component_name" {
+  description = "Component name for the Gmail Connector Function App, e.g., module.azure.function_app_name"
+  type        = string
+}
+# TXT validation for Gmail Connector Function App (optional but recommended)
+variable "gmail_connector_function_txt_value" {
+  description = "TXT record value for Gmail Connector Function App domain verification"
+  type        = string
+  default     = null
+}
+
 
 # Static Web App (General Site)
 variable "swa_app_subdomain" {
