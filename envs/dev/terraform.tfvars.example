@@ -1,0 +1,32 @@
+#################################################
+# TERRAFORM VARIABLES FILE - DEV ENVIRONMENT (EXAMPLE)
+# ====================================================
+# New Project (PFMG) - Development
+# Copy this file to terraform.tfvars and fill in actual values
+# 
+# For the subscription: 
+# - Create through the Azure Portal: 
+# - https://portal.azure.com/#view/Microsoft_Azure_SubscriptionManagement/SubscriptionCreateBlade
+# 
+# For the VNet addresses:
+# - Enter the vnetconfig table on the IASP subscription
+# - https://portal.azure.com/#@gdpc215hotmail.onmicrosoft.com/resource/subscriptions/3d50f034-9811-44a4-8d8f-2ffd7e08595f/resourceGroups/RSGR01EU2IASPPRD/providers/Microsoft.Storage/storageAccounts/stac01eu2iaspprd/storagebrowser
+# - Create a new entry with the following values:
+# -- PartitionKey: "pfmg" 
+# -- RowKey: 1 (this is the incremental id within the app code list)
+# -- Determine the next available CIDR (has to be a 24) and fill in the vnet, parent and child fields
+# - Use the new value on this file
+#################################################
+
+app_code                   = "pfmg"
+deployment_subscription_id = ""
+environment                = "dev"
+location                   = "East US 2"
+location_short             = "eu2"
+
+vnet_address_space      = [""]
+backend_subnet_prefix   = [""]
+dev_ip_address          = ["YOUR.IP.ADDRESS.HERE"]
+
+cloudflare_dns_proxy_enabled = true
+

@@ -1,0 +1,18 @@
+#################################################
+# TERRAFORM VARIABLES FILE - DEV ENVIRONMENT (EXAMPLE)
+# ====================================================
+# New Project (PFMG) - Production
+# Copy this file to terraform.tfvars and fill in actual values
+#################################################
+
+app_code                   = "pfmg"
+deployment_subscription_id = ""
+environment                = "prd"
+location                   = "East US 2"
+location_short             = "eu2"
+
+vnet_address_space      = [""]
+backend_subnet_prefixes = [""]
+dev_ip_address          = ["YOUR.IP.ADDRESS.HERE"]
+
+cloudflare_dns_proxy_enabled = true
